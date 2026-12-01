@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import { hapticTrigger } from "ios-haptics";
 import Avatar from "@/components/Avatar";
 import Blitz from "@/components/Blitz";
 import { haptic } from "@/lib/haptics";
@@ -73,6 +74,7 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
         {months.map((item, index) => (
           <button
             key={item.month}
+            ref={hapticTrigger}
             type="button"
             className={styles.thumb}
             style={{ "--angle": `${index * step}deg` }}
