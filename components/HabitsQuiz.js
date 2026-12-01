@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import LetterTitle from "@/components/LetterTitle";
+import { haptic } from "@/lib/haptics";
 import styles from "./HabitsQuiz.module.css";
 
 const choicesDelay = 3;
@@ -14,6 +15,11 @@ export default function HabitsQuiz({ periods }) {
   const router = useRouter();
   const calm = useReducedMotion();
   const delay = calm ? 0 : choicesDelay;
+
+  function choose(id) {
+    haptic("selection");
+    setChosen(id);
+  }
 
   useEffect(() => {
     if (!chosen) {
@@ -48,7 +54,7 @@ export default function HabitsQuiz({ periods }) {
               className={`${styles.choice} ${chosen === period.id ? styles.chosen : ""}`}
               aria-pressed={chosen === period.id}
               disabled={chosen !== null}
-              onClick={() => setChosen(period.id)}
+              onClick={() => choose(period.id)}
             >
               <span className="semibold text-gradient-silver">{period.name}</span>
             </button>

@@ -38,6 +38,11 @@ a.row:active {
   color: var(--app-settings-chevron);
 }
 
+.icon,
+.chevron {
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .row {
     transition: none;

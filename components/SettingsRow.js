@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HapticLink from "@/components/HapticLink";
 import { getSettingsIcon } from "@/lib/settings";
 import styles from "./SettingsRow.module.css";
 
@@ -16,6 +17,14 @@ export default function SettingsRow({ row }) {
 
   if (!row.href) {
     return <div className={styles.row}>{content}</div>;
+  }
+
+  if (row.href === "/insights") {
+    return (
+      <HapticLink href={row.href} className={styles.row}>
+        {content}
+      </HapticLink>
+    );
   }
 
   return (
