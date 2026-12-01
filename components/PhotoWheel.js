@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import Avatar from "@/components/Avatar";
 import Blitz from "@/components/Blitz";
+import { haptic } from "@/lib/haptics";
 import { duration, ease } from "@/lib/motion";
 import styles from "./PhotoWheel.module.css";
 
@@ -22,6 +23,9 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
   const selected = months[selectedIndex];
 
   function select(index) {
+    if (index !== selectedIndex) {
+      haptic(15);
+    }
     setTurn(turn - shortestSteps(selectedIndex, index, months.length) * step);
     setSelectedIndex(index);
   }
