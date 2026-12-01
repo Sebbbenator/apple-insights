@@ -1,4 +1,6 @@
 .screen {
+  -webkit-user-select: none;
+  user-select: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,6 +34,8 @@
 
 .heart {
   position: relative;
+  pointer-events: none;
+  -webkit-touch-callout: none;
   width: var(--app-health-heart-size);
   height: auto;
 }

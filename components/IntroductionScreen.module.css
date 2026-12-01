@@ -69,6 +69,9 @@
 .button {
   --app-siri-glow-radius: var(--border-radius-full);
   position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   width: var(--app-introduction-hold-circle-size);
   aspect-ratio: 1;
   border: var(--app-introduction-hold-stroke) solid transparent;

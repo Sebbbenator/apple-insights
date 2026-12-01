@@ -1,37 +1,61 @@
 "use client";
 
-import { useEffect } from "react";
-import { haptic } from "@/lib/haptics";
+import { useEffect, useRef } from "react";
+import { haptic, hapticDrag } from "@/lib/haptics";
 import styles from "./HeartbeatHaptic.module.css";
 
-function playHeartbeat(bpm) {
-  if (!(bpm > 0)) {
-    return;
-  }
-
-  const beat = 60000 / bpm;
-  const lub = { duration: 30, intensity: 1 };
-  const dub = { duration: 30, intensity: 0.6 };
-
-  haptic([
-    { ...lub, delay: beat * 0.12 },
-    { ...dub, delay: beat * 0.24 - 30 },
-    { ...lub, delay: beat * 0.76 - 30 },
-    { ...dub, delay: beat * 0.24 - 30 },
-  ]);
+function heartbeat(beat, delay = 0) {
+  return [
+    { delay: delay, duration: 30, intensity: 1 },
+    { delay: beat * 0.24 - 30, duration: 30, intensity: 0.6 },
+  ];
 }
 
 export default function HeartbeatHaptic({ bpm }) {
+  const button = useRef(null);
+  const timer = useRef(null);
+  const beat = 60000 / bpm;
+  const valid = bpm > 0;
+
   useEffect(() => {
-    playHeartbeat(bpm);
-  }, [bpm]);
+    if (valid) {
+      haptic(heartbeat(beat, beat * 0.12));
+    }
+    const detach = hapticDrag(button.current);
+    const current = timer;
+    return () => {
+      detach();
+      clearTimeout(current.current);
+    };
+  }, [beat, valid]);
+
+  function playBeat() {
+    if (valid) {
+      haptic(heartbeat(beat));
+    }
+  }
+
+  function startHold() {
+    clearTimeout(timer.current);
+    playBeat();
+    timer.current = setTimeout(startHold, beat);
+  }
+
+  function stopHold() {
+    clearTimeout(timer.current);
+  }
 
   return (
     <button
+      ref={button}
       type="button"
       className={styles.button}
       aria-label="Mærk din puls"
-      onClick={() => playHeartbeat(bpm)}
+      onPointerDown={startHold}
+      onPointerUp={stopHold}
+      onPointerLeave={stopHold}
+      onPointerCancel={stopHold}
+      onClick={(event) => event.detail === 0 && playBeat()}
     />
   );
 }
