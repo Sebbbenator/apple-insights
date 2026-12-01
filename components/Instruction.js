@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { flow } from "@/lib/flow";
+import { haptic } from "@/lib/haptics";
 import styles from "./Instruction.module.css";
 
 const minSwipe = 50;
@@ -34,6 +35,7 @@ export default function Instruction() {
 
     function go(target) {
       if (target) {
+        haptic("selection");
         router.push(target.href);
       }
     }
