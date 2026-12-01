@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { haptic } from "@/lib/haptics";
 import styles from "./ShareButton.module.css";
 
 export default function ShareButton({ text }) {
   const [status, setStatus] = useState("");
 
   async function share() {
+    haptic("success");
     try {
       if (navigator.share) {
         await navigator.share({ title: "Apple Insights 2026", text: text });

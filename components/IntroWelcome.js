@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import GlitchYear from "@/components/GlitchYear";
 import SiriGlow from "@/components/SiriGlow";
+import { haptic, hapticDrag } from "@/lib/haptics";
 import styles from "./IntroWelcome.module.css";
 
 const popEase = [0.4, 1.75, 0.3, 1];
@@ -23,8 +24,11 @@ function popAfter(delay) {
 export default function IntroWelcome() {
   const router = useRouter();
   const holdTimer = useRef(null);
+  const holdRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => hapticDrag(holdRef.current), []);
 
   useEffect(() => {
     if (!ready || leaving) {
@@ -43,7 +47,10 @@ export default function IntroWelcome() {
   }, [leaving, router]);
 
   function startHold() {
-    holdTimer.current = setTimeout(() => setLeaving(true), holdTime);
+    holdTimer.current = setTimeout(() => {
+      haptic("success");
+      setLeaving(true);
+    }, holdTime);
   }
 
   function stopHold() {
@@ -76,6 +83,7 @@ export default function IntroWelcome() {
           Insights
         </motion.span>
         <span
+          ref={holdRef}
           className={styles.hold}
           onPointerDown={startHold}
           onPointerUp={stopHold}

@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect } from "react";
 import LetterTitle from "@/components/LetterTitle";
+import { haptic } from "@/lib/haptics";
 import styles from "./HabitsAnswer.module.css";
 
 const labels = [
@@ -8,7 +12,11 @@ const labels = [
   { text: "18", className: "left" },
 ];
 
-export default function HabitsAnswer({ title, peakHour, summary, bars }) {
+export default function HabitsAnswer({ title, correct, peakHour, summary, bars }) {
+  useEffect(() => {
+    haptic(correct ? "success" : "error");
+  }, [correct]);
+
   return (
     <main className={styles.screen}>
       <div className={`${styles.glow} ${styles.first}`} />
