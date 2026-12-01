@@ -9,6 +9,10 @@
   object-fit: cover;
 }
 
+.thumb .image {
+  pointer-events: none;
+}
+
 .selected {
   position: absolute;
   top: var(--app-photos-selected-top);

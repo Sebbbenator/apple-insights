@@ -94,10 +94,6 @@
   z-index: 2;
 }
 
-.button > [data-haptic-trigger] {
-  z-index: 3;
-}
-
 .wave {
   position: absolute;
   top: calc(var(--app-introduction-hold-top) + var(--app-introduction-hold-size) / 2);
