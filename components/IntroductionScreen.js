@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
 import MonthWheel from "@/components/MonthWheel";
 import SiriGlow from "@/components/SiriGlow";
 import SpeedStripes from "@/components/SpeedStripes";
+import { haptic, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
 import styles from "./IntroductionScreen.module.css";
 
 const holdTime = 2500;
@@ -22,6 +23,7 @@ export default function IntroductionScreen({ stats }) {
   const [bursting, setBursting] = useState(false);
   const router = useRouter();
   const calm = useReducedMotion();
+  const progressRef = useRef(progress);
 
   if (holding && progress >= 100 && !bursting) {
     setBursting(true);
@@ -50,6 +52,36 @@ export default function IntroductionScreen({ stats }) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [holding, bursting]);
+
+  useEffect(() => {
+    progressRef.current = progress;
+  }, [progress]);
+
+  useEffect(() => {
+    if (!holding || bursting || prefersReducedMotion()) {
+      return;
+    }
+
+    let timer;
+
+    function pulse() {
+      const amount = progressRef.current / 100;
+      haptic(20, { intensity: 0.3 + amount * 0.7 });
+      timer = setTimeout(pulse, 300 - amount * 240);
+    }
+
+    pulse();
+    return () => {
+      clearTimeout(timer);
+      stopHaptic();
+    };
+  }, [holding, bursting]);
+
+  useEffect(() => {
+    if (bursting) {
+      haptic("success");
+    }
+  }, [bursting]);
 
   function startHold() {
     if (!bursting) {
