@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "motion/react";
-import { haptic, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
+import { haptic, prefersReducedMotion } from "@/lib/haptics";
 import { ease } from "@/lib/motion";
 import styles from "./SlotNumber.module.css";
 
@@ -55,7 +55,6 @@ export default function SlotNumber({ value }) {
       clearTimeout(start);
       clearTimeout(end);
       clearInterval(ticker);
-      stopHaptic();
     };
   }, [text]);
 
