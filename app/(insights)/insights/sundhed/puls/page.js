@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HeartbeatHaptic from "@/components/HeartbeatHaptic";
 import StatusScreen from "@/components/StatusScreen";
 import { getInsights } from "@/lib/insights";
 import styles from "./page.module.css";
@@ -39,6 +40,7 @@ export default async function PulsePage() {
 
       <div className={styles.pulse} style={{ "--beat": `${60 / heartRate.average}s` }}>
         <div className={`radial-pink ${styles.glow}`} />
+        <HeartbeatHaptic bpm={heartRate.average} />
         <Image className={styles.heart} src="/homescreen/widgets/heart.svg" alt="" width={304} height={275} />
       </div>
 
