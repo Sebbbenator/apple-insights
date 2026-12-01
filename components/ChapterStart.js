@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SwipeHaptics from "@/components/SwipeHaptics";
 import styles from "./ChapterStart.module.css";
 
 export const chapterStarts = {
@@ -40,6 +41,7 @@ export default function ChapterStart({
 }) {
   return (
     <main aria-label={title} className={styles.screen}>
+      <SwipeHaptics />
       {glowSpots[glow].map((spot) => (
         <div key={spot} className={`radial-${glow} ${styles.glow} ${styles[spot]}`} />
       ))}

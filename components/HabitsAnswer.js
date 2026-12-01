@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import LetterTitle from "@/components/LetterTitle";
 import { haptic } from "@/lib/haptics";
+import SwipeHaptics from "@/components/SwipeHaptics";
 import styles from "./HabitsAnswer.module.css";
 
 const labels = [
@@ -19,6 +20,7 @@ export default function HabitsAnswer({ title, correct, peakHour, summary, bars }
 
   return (
     <main className={styles.screen}>
+      <SwipeHaptics />
       <div className={`${styles.glow} ${styles.first}`} />
       <div className={`${styles.glow} ${styles.second}`} />
 

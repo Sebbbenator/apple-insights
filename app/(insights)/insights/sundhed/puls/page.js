@@ -40,8 +40,8 @@ export default async function PulsePage() {
 
       <div className={styles.pulse} style={{ "--beat": `${60 / heartRate.average}s` }}>
         <div className={`radial-pink ${styles.glow}`} />
-        <HeartbeatHaptic bpm={heartRate.average} />
         <Image className={styles.heart} src="/homescreen/widgets/heart.svg" alt="" width={304} height={275} />
+        <HeartbeatHaptic bpm={heartRate.average} />
       </div>
 
       <dl className={styles.stats}>

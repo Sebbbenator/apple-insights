@@ -32,12 +32,36 @@ export default function Instruction() {
     }
 
     let start = null;
+    let felt = false;
+
+    function playFor(target) {
+      return haptic(target.chapter === page.chapter ? "selection" : "nudge");
+    }
+
+    function feel(target) {
+      if (target && !felt) {
+        felt = playFor(target);
+      }
+    }
 
     function go(target) {
       if (target) {
-        haptic(target.chapter === page.chapter ? "selection" : "nudge");
         router.push(target.href);
       }
+    }
+
+    function swipeTarget(point) {
+      const x = point.clientX - start.clientX;
+      const y = point.clientY - start.clientY;
+
+      if (Math.max(Math.abs(x), Math.abs(y)) < minSwipe) {
+        return null;
+      }
+
+      if (Math.abs(x) > Math.abs(y)) {
+        return x < 0 ? nextChapter : previousChapter;
+      }
+      return y < 0 ? next : previous;
     }
 
     function onKeyDown(event) {
@@ -57,11 +81,28 @@ export default function Instruction() {
       }
 
       event.preventDefault();
-      go(moves[event.key]);
+      const target = moves[event.key];
+      if (target) {
+        playFor(target);
+      }
+      go(target);
     }
 
     function onTouchStart(event) {
       start = event.touches.length === 1 ? event.touches[0] : null;
+      felt = false;
+    }
+
+    function onTouchMove(event) {
+      if (start && event.target.closest("[data-haptic-drag]")) {
+        feel(swipeTarget(event.touches[0]));
+      }
+    }
+
+    function onPointerUp(event) {
+      if (start && event.pointerType !== "mouse") {
+        feel(swipeTarget(event));
+      }
     }
 
     function onTouchEnd(event) {
@@ -69,29 +110,23 @@ export default function Instruction() {
         return;
       }
 
-      const end = event.changedTouches[0];
-      const x = end.clientX - start.clientX;
-      const y = end.clientY - start.clientY;
+      const target = swipeTarget(event.changedTouches[0]);
+      feel(target);
       start = null;
-
-      if (Math.max(Math.abs(x), Math.abs(y)) < minSwipe) {
-        return;
-      }
-
-      if (Math.abs(x) > Math.abs(y)) {
-        go(x < 0 ? nextChapter : previousChapter);
-      } else {
-        go(y < 0 ? next : previous);
-      }
+      go(target);
     }
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("touchstart", onTouchStart);
+    window.addEventListener("touchmove", onTouchMove);
+    window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("touchend", onTouchEnd);
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("touchend", onTouchEnd);
     };
   }, [page, next, previous, nextChapter, previousChapter, router]);

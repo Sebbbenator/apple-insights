@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import SlotNumber from "@/components/SlotNumber";
 import { textRise } from "@/lib/motion";
+import SwipeHaptics from "@/components/SwipeHaptics";
 import styles from "./ScreenTimeScreen.module.css";
 
 const textHidden = { opacity: 0, y: -40 };
@@ -12,6 +13,7 @@ const textShown = { opacity: 1, y: 0 };
 export default function ScreenTimeScreen({ hours }) {
   return (
     <main className={styles.screen}>
+      <SwipeHaptics />
       <div className={`radial-indigo ${styles.glow} ${styles.top}`} />
       <div className={`radial-indigo ${styles.glow} ${styles.strong} ${styles.strongTop}`} />
       <div className={`radial-indigo ${styles.glow} ${styles.bottom}`} />

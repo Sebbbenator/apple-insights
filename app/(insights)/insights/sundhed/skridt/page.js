@@ -1,6 +1,7 @@
 import Image from "next/image";
 import StatusScreen from "@/components/StatusScreen";
 import { getInsights } from "@/lib/insights";
+import SwipeHaptics from "@/components/SwipeHaptics";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -31,6 +32,7 @@ export default async function StepsPage() {
 
   return (
     <main className={styles.screen}>
+      <SwipeHaptics />
       <div className={`radial-pink ${styles.glow}`} />
       <h1 className={styles.heading}>
         I 2026 gik du

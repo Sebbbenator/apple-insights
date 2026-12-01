@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import Blitz from "@/components/Blitz";
 import { duration, textRise } from "@/lib/motion";
+import SwipeHaptics from "@/components/SwipeHaptics";
 import styles from "./PhotoCount.module.css";
 
 const cards = [
@@ -29,6 +30,7 @@ const textShown = { opacity: 1, y: 0 };
 export default function PhotoCount({ total, percentile, photos }) {
   return (
     <main className={styles.screen}>
+      <SwipeHaptics />
       <Blitz />
 
       <div className={styles.stack} aria-hidden="true">
