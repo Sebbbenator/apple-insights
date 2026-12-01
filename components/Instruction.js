@@ -35,7 +35,7 @@ export default function Instruction() {
 
     function go(target) {
       if (target) {
-        haptic("selection");
+        haptic(target.chapter === page.chapter ? "selection" : "nudge");
         router.push(target.href);
       }
     }
