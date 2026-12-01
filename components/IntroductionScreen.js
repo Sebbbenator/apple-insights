@@ -6,7 +6,7 @@ import { useReducedMotion } from "motion/react";
 import MonthWheel from "@/components/MonthWheel";
 import SiriGlow from "@/components/SiriGlow";
 import SpeedStripes from "@/components/SpeedStripes";
-import { haptic, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
+import { haptic, hapticDrag, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
 import styles from "./IntroductionScreen.module.css";
 
 const holdTime = 2500;
@@ -24,6 +24,7 @@ export default function IntroductionScreen({ stats }) {
   const router = useRouter();
   const calm = useReducedMotion();
   const progressRef = useRef(progress);
+  const buttonRef = useRef(null);
 
   if (holding && progress >= 100 && !bursting) {
     setBursting(true);
@@ -52,6 +53,8 @@ export default function IntroductionScreen({ stats }) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [holding, bursting]);
+
+  useEffect(() => hapticDrag(buttonRef.current), []);
 
   useEffect(() => {
     progressRef.current = progress;
@@ -131,6 +134,7 @@ export default function IntroductionScreen({ stats }) {
       <div className={styles.hold}>
         <MonthWheel progress={progress} calm={calm} />
         <button
+          ref={buttonRef}
           type="button"
           className={styles.button}
           aria-label="Hold nede for at spole året tilbage"
