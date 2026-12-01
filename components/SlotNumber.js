@@ -1,12 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "motion/react";
+import { haptic, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
 import { ease } from "@/lib/motion";
 import styles from "./SlotNumber.module.css";
 
 const spinDelay = 0.6;
 const spinStagger = 0.15;
 const spinTime = 1.5;
+const tickTime = 80;
 
 function Reel({ digit, index }) {
   const steps = 10 + digit;
@@ -30,6 +33,31 @@ function Reel({ digit, index }) {
 
 export default function SlotNumber({ value }) {
   const text = value.toLocaleString("da-DK");
+
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      return;
+    }
+
+    const endTime = (spinDelay + (text.length - 1) * spinStagger + spinTime) * 1000;
+    let ticker;
+
+    const start = setTimeout(() => {
+      ticker = setInterval(() => haptic(10, { intensity: 0.4 }), tickTime);
+    }, spinDelay * 1000);
+
+    const end = setTimeout(() => {
+      clearInterval(ticker);
+      haptic(30, { intensity: 0.8 });
+    }, endTime);
+
+    return () => {
+      clearTimeout(start);
+      clearTimeout(end);
+      clearInterval(ticker);
+      stopHaptic();
+    };
+  }, [text]);
 
   return (
     <span className={styles.number}>
