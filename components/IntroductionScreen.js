@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
+import { hapticTrigger } from "ios-haptics";
 import MonthWheel from "@/components/MonthWheel";
 import SiriGlow from "@/components/SiriGlow";
 import SpeedStripes from "@/components/SpeedStripes";
@@ -131,6 +132,7 @@ export default function IntroductionScreen({ stats }) {
       <div className={styles.hold}>
         <MonthWheel progress={progress} calm={calm} />
         <button
+          ref={hapticTrigger}
           type="button"
           className={styles.button}
           aria-label="Hold nede for at spole året tilbage"
