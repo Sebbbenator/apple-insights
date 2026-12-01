@@ -8,6 +8,7 @@ import { haptic } from "@/lib/haptics";
 import styles from "./Instruction.module.css";
 
 const minSwipe = 50;
+const hapticSwipe = 20;
 const chapters = [...new Set(flow.map((page) => page.chapter))];
 const end = { href: "/", chapter: "end" };
 
@@ -50,11 +51,11 @@ export default function Instruction() {
       }
     }
 
-    function swipeTarget(point) {
+    function swipeTarget(point, distance = minSwipe) {
       const x = point.clientX - start.clientX;
       const y = point.clientY - start.clientY;
 
-      if (Math.max(Math.abs(x), Math.abs(y)) < minSwipe) {
+      if (Math.max(Math.abs(x), Math.abs(y)) < distance) {
         return null;
       }
 
@@ -95,7 +96,7 @@ export default function Instruction() {
 
     function onTouchMove(event) {
       if (start && event.target.closest("[data-haptic-drag]")) {
-        feel(swipeTarget(event.touches[0]));
+        feel(swipeTarget(event.touches[0], hapticSwipe));
       }
     }
 

@@ -66,6 +66,7 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
         className={styles.wheel}
         role="group"
         aria-label="Vælg en måned"
+        data-vibration-ignore
         initial={false}
         animate={{ rotate: turn }}
         transition={{ type: "spring", bounce: 0.2, duration: duration.slow }}
@@ -81,6 +82,9 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
             onClick={() => select(index)}
           >
             <Image src={item.photo.src} alt="" fill sizes="80px" className={styles.image} />
+            <label className={styles.haptic} aria-hidden="true">
+              <input type="checkbox" switch="" tabIndex={-1} onClick={(event) => event.stopPropagation()} />
+            </label>
           </button>
         ))}
       </motion.div>
