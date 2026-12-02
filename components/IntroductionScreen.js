@@ -25,6 +25,8 @@ export default function IntroductionScreen({ stats }) {
   const calm = useReducedMotion();
   const progressRef = useRef(progress);
   const buttonRef = useRef(null);
+  const holdAudioRef = useRef(null);
+  const burstAudioRef = useRef(null);
 
   if (holding && progress >= 100 && !bursting) {
     setBursting(true);
@@ -57,6 +59,24 @@ export default function IntroductionScreen({ stats }) {
   useEffect(() => hapticDrag(buttonRef.current), []);
 
   useEffect(() => {
+    const holdAudio = new Audio("/audio/riser-apple-insights.mp3");
+    const burstAudio = new Audio("/audio/riser-burst-apple-insights.mp3");
+    holdAudio.preload = "auto";
+    burstAudio.preload = "auto";
+    holdAudioRef.current = holdAudio;
+    burstAudioRef.current = burstAudio;
+
+    return () => {
+      holdAudio.pause();
+      holdAudio.currentTime = 0;
+      burstAudio.pause();
+      burstAudio.currentTime = 0;
+      holdAudioRef.current = null;
+      burstAudioRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
     progressRef.current = progress;
   }, [progress]);
 
@@ -83,17 +103,46 @@ export default function IntroductionScreen({ stats }) {
   useEffect(() => {
     if (bursting) {
       haptic("success");
+      const holdAudio = holdAudioRef.current;
+      if (holdAudio) {
+        holdAudio.pause();
+        holdAudio.currentTime = 0;
+      }
+
+      const burstAudio = burstAudioRef.current;
+      if (burstAudio) {
+        burstAudio.currentTime = 0;
+        burstAudio.play().catch((error) => {
+          if (error.name !== "AbortError") {
+            console.error("Could not play the introduction burst audio.", error);
+          }
+        });
+      }
     }
   }, [bursting]);
 
   function startHold() {
-    if (!bursting) {
+    if (!bursting && !holding) {
       setHolding(true);
+      const audio = holdAudioRef.current;
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play().catch((error) => {
+          if (error.name !== "AbortError") {
+            console.error("Could not play the introduction hold audio.", error);
+          }
+        });
+      }
     }
   }
 
   function stopHold() {
     setHolding(false);
+    const audio = holdAudioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
   }
 
   function handleKeyDown(event) {
