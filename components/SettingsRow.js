@@ -21,7 +21,7 @@ export default function SettingsRow({ row }) {
 
   if (row.href === "/insights") {
     return (
-      <HapticLink href={row.href} className={styles.row}>
+      <HapticLink href={row.href} sound="/audio/insights-intro.mp3" className={styles.row}>
         {content}
       </HapticLink>
     );

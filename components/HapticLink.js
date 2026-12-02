@@ -3,26 +3,23 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { haptic } from "@/lib/haptics";
-import { playInsightsAudio, preloadInsightsAudio } from "@/lib/insightsAudio";
+import { playSound, preloadSound } from "@/lib/sound";
 
-export default function HapticLink(props) {
-  const { href, onClick, ...linkProps } = props;
-  const startsInsights = href === "/insights";
-
+export default function HapticLink({ sound, onClick, ...props }) {
   useEffect(() => {
-    if (startsInsights) {
-      preloadInsightsAudio();
+    if (sound) {
+      preloadSound(sound);
     }
-  }, [startsInsights]);
+  }, [sound]);
 
   function handleClick(event) {
     haptic("selection");
     onClick?.(event);
 
-    if (startsInsights) {
-      playInsightsAudio();
+    if (sound) {
+      playSound(sound);
     }
   }
 
-  return <Link {...linkProps} href={href} onClick={handleClick} />;
+  return <Link {...props} onClick={handleClick} />;
 }

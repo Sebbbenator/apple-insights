@@ -7,11 +7,14 @@ import MonthWheel from "@/components/MonthWheel";
 import SiriGlow from "@/components/SiriGlow";
 import SpeedStripes from "@/components/SpeedStripes";
 import { haptic, hapticDrag, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
+import { playSound, preloadSound, stopSound } from "@/lib/sound";
 import styles from "./IntroductionScreen.module.css";
 
 const holdTime = 2500;
 const returnTime = 1000;
 const holdKeys = [" ", "Enter"];
+const holdSound = "/audio/riser-apple-insights.mp3";
+const burstSound = "/audio/riser-burst-apple-insights.mp3";
 
 function formatNumber(number) {
   return number.toLocaleString("da-DK");
@@ -25,8 +28,6 @@ export default function IntroductionScreen({ stats }) {
   const calm = useReducedMotion();
   const progressRef = useRef(progress);
   const buttonRef = useRef(null);
-  const holdAudioRef = useRef(null);
-  const burstAudioRef = useRef(null);
 
   if (holding && progress >= 100 && !bursting) {
     setBursting(true);
@@ -59,21 +60,9 @@ export default function IntroductionScreen({ stats }) {
   useEffect(() => hapticDrag(buttonRef.current), []);
 
   useEffect(() => {
-    const holdAudio = new Audio("/audio/riser-apple-insights.mp3");
-    const burstAudio = new Audio("/audio/riser-burst-apple-insights.mp3");
-    holdAudio.preload = "auto";
-    burstAudio.preload = "auto";
-    holdAudioRef.current = holdAudio;
-    burstAudioRef.current = burstAudio;
-
-    return () => {
-      holdAudio.pause();
-      holdAudio.currentTime = 0;
-      burstAudio.pause();
-      burstAudio.currentTime = 0;
-      holdAudioRef.current = null;
-      burstAudioRef.current = null;
-    };
+    preloadSound(holdSound);
+    preloadSound(burstSound);
+    return () => stopSound(holdSound);
   }, []);
 
   useEffect(() => {
@@ -103,46 +92,21 @@ export default function IntroductionScreen({ stats }) {
   useEffect(() => {
     if (bursting) {
       haptic("success");
-      const holdAudio = holdAudioRef.current;
-      if (holdAudio) {
-        holdAudio.pause();
-        holdAudio.currentTime = 0;
-      }
-
-      const burstAudio = burstAudioRef.current;
-      if (burstAudio) {
-        burstAudio.currentTime = 0;
-        burstAudio.play().catch((error) => {
-          if (error.name !== "AbortError") {
-            console.error("Could not play the introduction burst audio.", error);
-          }
-        });
-      }
+      stopSound(holdSound);
+      playSound(burstSound);
     }
   }, [bursting]);
 
   function startHold() {
     if (!bursting && !holding) {
       setHolding(true);
-      const audio = holdAudioRef.current;
-      if (audio) {
-        audio.currentTime = 0;
-        audio.play().catch((error) => {
-          if (error.name !== "AbortError") {
-            console.error("Could not play the introduction hold audio.", error);
-          }
-        });
-      }
+      playSound(holdSound);
     }
   }
 
   function stopHold() {
     setHolding(false);
-    const audio = holdAudioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-    }
+    stopSound(holdSound);
   }
 
   function handleKeyDown(event) {
