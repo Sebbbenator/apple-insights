@@ -28,7 +28,7 @@ export default function MemojiFace({ src }) {
 
     const still = !active || error;
 
-    for (const name of ["headX", "headY", "blinkL", "blinkR"]) {
+    for (const name of Object.keys(values)) {
       const property = instance.number(name);
 
       if (property) {
