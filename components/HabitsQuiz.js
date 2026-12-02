@@ -7,7 +7,7 @@ import LetterTitle from "@/components/LetterTitle";
 import { haptic } from "@/lib/haptics";
 import styles from "./HabitsQuiz.module.css";
 
-const choicesDelay = 3;
+const choicesDelay = 1.2;
 const waitTime = 750;
 
 export default function HabitsQuiz({ periods }) {
