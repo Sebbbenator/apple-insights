@@ -24,7 +24,7 @@ function Reel({ digit, index }) {
         transition={{ duration: spinTime, delay: spinDelay + index * spinStagger, ease: ease.out }}
       >
         {cells.map((cell, position) => (
-          <span key={position}>{cell}</span>
+          <span key={position} className="text-gradient-silver">{cell}</span>
         ))}
       </motion.span>
     </span>
@@ -66,7 +66,7 @@ export default function SlotNumber({ value }) {
           char >= "0" && char <= "9" ? (
             <Reel key={index} digit={Number(char)} index={index} />
           ) : (
-            <span key={index}>{char}</span>
+            <span key={index} className="text-gradient-silver">{char}</span>
           )
         )}
       </span>

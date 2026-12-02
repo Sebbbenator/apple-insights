@@ -99,7 +99,7 @@ a {
   color: transparent;
 }
 
-.text-gradient-silver { background-image: var(--gradient-silver); }
+.text-gradient-silver { background-image: var(--gradients-silver); }
 .text-gradient-apple { background-image: var(--gradient-apple); }
 
 .radial-purple,

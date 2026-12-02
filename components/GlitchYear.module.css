@@ -23,13 +23,12 @@
   margin: -0.15em -0.1em;
   background-image:
     linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.9) 50%, transparent 60%),
-    var(--gradient-silver);
+    var(--app-intro-year-gradient);
   background-size: 300% 100%, 200% 200%;
   background-position: 150% 0, var(--silver-position);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  opacity: var(--app-insights-year-opacity);
 }
 
 .digit0 {

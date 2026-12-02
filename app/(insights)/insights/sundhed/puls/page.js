@@ -47,13 +47,13 @@ export default async function PulsePage() {
       <dl className={styles.stats}>
         <div className={styles.average}>
           <dt>Gennemsnit</dt>
-          <dd>{heartRate.average} bpm</dd>
+          <dd><span className="text-gradient-silver">{heartRate.average} bpm</span></dd>
         </div>
         {extremes.map((extreme) => (
           <div key={extreme.label}>
             <dt>{extreme.label}</dt>
             <dd>
-              {extreme.bpm} bpm
+              <span className="text-gradient-silver">{extreme.bpm} bpm</span>
               <time dateTime={monthDate(extreme.month)}>{extreme.name}</time>
             </dd>
           </div>

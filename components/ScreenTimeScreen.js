@@ -36,7 +36,7 @@ export default function ScreenTimeScreen({ hours }) {
         <span>Du har brugt</span>
         <span className={styles.number}>
           <SlotNumber value={hours} />
-          <span>timer</span>
+          <span className="text-gradient-silver">timer</span>
         </span>
         <span>på din telefon</span>
       </motion.h1>

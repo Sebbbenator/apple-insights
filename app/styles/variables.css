@@ -140,7 +140,7 @@
   --app-insights-title-size: calc(19.5 * var(--app-insights-unit));
   --app-insights-year-size: calc(60.9 * var(--app-insights-unit));
   --app-insights-year-line-height: 0.775;
-  --app-insights-year-opacity: 0.6;
+  --app-intro-year-gradient: linear-gradient(-38deg, #737373 0%, #ffffff 69.7%);
   --app-insights-glitch-icon-size: calc(29.8 * var(--app-insights-unit));
   --app-insights-shine-loop: 5s;
 
@@ -163,7 +163,6 @@
 
   --app-screentime-text-size: calc(11.16 * var(--app-insights-unit));
   --app-screentime-number-size: calc(19.53 * var(--app-insights-unit));
-  --app-screentime-number-color: rgb(255 255 255 / 0.5);
   --app-screentime-text-gap: calc(3.26 * var(--app-insights-unit));
   --app-screentime-wheel-size: calc(158.85 * var(--app-insights-unit));
   --app-screentime-wheel-center: 51.9%;
@@ -371,7 +370,7 @@
     #b3a0f5 100%
   );
 
-  --gradient-silver: linear-gradient(to top left, #737373 0%, #ffffff 70%);
+  --gradients-silver: linear-gradient(-14.34deg, #737373 0%, #ffffff 69.7%);
 
   --radial-purple: radial-gradient(
     closest-side,

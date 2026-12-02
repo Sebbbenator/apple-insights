@@ -47,7 +47,7 @@ export default function ChapterStart({
       ))}
       <div className={styles.content}>
         <p className={styles.eyebrow}>{eyebrow}</p>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={`${styles.title} text-gradient-silver`}>{title}</h1>
         <Image src={image} alt="" width={208} height={208} className={styles.icon} />
         <p className={styles.description}>{description}</p>
       </div>

@@ -35,7 +35,6 @@
 .heading strong,
 .record strong {
   display: block;
-  color: var(--muted);
   font-weight: inherit;
   font-variant-numeric: tabular-nums;
 }

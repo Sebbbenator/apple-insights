@@ -36,7 +36,7 @@ export default async function StepsPage() {
       <div className={`radial-pink ${styles.glow}`} />
       <h1 className={styles.heading}>
         I 2026 gik du
-        <strong>{formatNumber(health.steps)}</strong>
+        <strong className="text-gradient-silver">{formatNumber(health.steps)}</strong>
         skridt
       </h1>
 
@@ -66,7 +66,7 @@ export default async function StepsPage() {
           <Image src="/homescreen/widgets/flame.svg" alt="" width={17} height={23} />
           {health.topMonth.name}
         </span>
-        <strong>{formatNumber(topSteps)}</strong>
+        <strong className="text-gradient-silver">{formatNumber(topSteps)}</strong>
         <span>skridt</span>
       </p>
     </main>
