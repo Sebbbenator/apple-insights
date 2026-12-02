@@ -1,5 +1,5 @@
-import StatusScreen from "@/components/StatusScreen";
+import LoadingScreen from "@/components/LoadingScreen";
 
 export default function Loading() {
-  return <StatusScreen text="Henter dine fotos…" loading />;
+  return <LoadingScreen chapter="photos" text="Henter dine fotos…" />;
 }

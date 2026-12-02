@@ -1,5 +1,5 @@
-import StatusScreen from "@/components/StatusScreen";
+import LoadingScreen from "@/components/LoadingScreen";
 
 export default function Loading() {
-  return <StatusScreen text="Henter dine skærmvaner…" loading />;
+  return <LoadingScreen chapter="screenTime" text="Henter dine skærmvaner…" />;
 }
