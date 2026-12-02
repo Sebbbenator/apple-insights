@@ -6,14 +6,14 @@ import { useReducedMotion } from "motion/react";
 import { useFaceTracking } from "@/lib/useFaceTracking";
 import styles from "./MemojiFace.module.css";
 
-export default function MemojiFace() {
+export default function MemojiFace({ src }) {
   const calm = useReducedMotion();
   const [tracking, setTracking] = useState(false);
   const active = tracking && !calm;
   const { videoRef, values, error } = useFaceTracking(active);
 
   const { rive, RiveComponent } = useRive({
-    src: "/rive/memoji-race.riv",
+    src,
     stateMachines: "State Machine 1",
     autoplay: true,
     autoBind: true,

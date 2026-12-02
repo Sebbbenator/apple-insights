@@ -7,7 +7,7 @@ import Avatar from "@/components/Avatar";
 import Blitz from "@/components/Blitz";
 import MemojiFace from "@/components/MemojiFace";
 import { haptic } from "@/lib/haptics";
-import { demoMemoji } from "@/lib/memojis";
+import { demoMemoji, riveFiles } from "@/lib/memojis";
 import { duration, ease } from "@/lib/motion";
 import styles from "./PhotoWheel.module.css";
 
@@ -93,8 +93,8 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
       </motion.div>
 
       <div className={styles.avatar}>
-        {memoji === "/memoji/Race.png" ? (
-          <MemojiFace />
+        {riveFiles[memoji] ? (
+          <MemojiFace src={riveFiles[memoji]} />
         ) : (
           <Avatar name={name} image={image} size="xl" />
         )}
