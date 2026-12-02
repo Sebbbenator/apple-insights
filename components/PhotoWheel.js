@@ -5,7 +5,9 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import Avatar from "@/components/Avatar";
 import Blitz from "@/components/Blitz";
+import MemojiFace from "@/components/MemojiFace";
 import { haptic } from "@/lib/haptics";
+import { demoMemoji } from "@/lib/memojis";
 import { duration, ease } from "@/lib/motion";
 import styles from "./PhotoWheel.module.css";
 
@@ -21,6 +23,7 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
   const [selectedIndex, setSelectedIndex] = useState(startIndex);
   const [turn, setTurn] = useState(startIndex * -step);
   const selected = months[selectedIndex];
+  const memoji = image || (name ? null : demoMemoji);
 
   function select(index) {
     if (index !== selectedIndex) {
@@ -90,7 +93,11 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
       </motion.div>
 
       <div className={styles.avatar}>
-        <Avatar name={name} image={image} size="xl" />
+        {memoji === "/memoji/Race.png" ? (
+          <MemojiFace />
+        ) : (
+          <Avatar name={name} image={image} size="xl" />
+        )}
       </div>
     </main>
   );
