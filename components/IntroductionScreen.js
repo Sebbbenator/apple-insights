@@ -7,11 +7,14 @@ import MonthWheel from "@/components/MonthWheel";
 import SiriGlow from "@/components/SiriGlow";
 import SpeedStripes from "@/components/SpeedStripes";
 import { haptic, hapticDrag, prefersReducedMotion, stopHaptic } from "@/lib/haptics";
+import { playSound, preloadSound, stopSound } from "@/lib/sound";
 import styles from "./IntroductionScreen.module.css";
 
 const holdTime = 2500;
 const returnTime = 1000;
 const holdKeys = [" ", "Enter"];
+const holdSound = "/audio/riser-apple-insights.mp3";
+const burstSound = "/audio/riser-burst-apple-insights.mp3";
 
 function formatNumber(number) {
   return number.toLocaleString("da-DK");
@@ -57,6 +60,12 @@ export default function IntroductionScreen({ stats }) {
   useEffect(() => hapticDrag(buttonRef.current), []);
 
   useEffect(() => {
+    preloadSound(holdSound);
+    preloadSound(burstSound);
+    return () => stopSound(holdSound);
+  }, []);
+
+  useEffect(() => {
     progressRef.current = progress;
   }, [progress]);
 
@@ -83,17 +92,21 @@ export default function IntroductionScreen({ stats }) {
   useEffect(() => {
     if (bursting) {
       haptic("success");
+      stopSound(holdSound);
+      playSound(burstSound);
     }
   }, [bursting]);
 
   function startHold() {
-    if (!bursting) {
+    if (!bursting && !holding) {
       setHolding(true);
+      playSound(holdSound);
     }
   }
 
   function stopHold() {
     setHolding(false);
+    stopSound(holdSound);
   }
 
   function handleKeyDown(event) {
