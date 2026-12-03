@@ -15,6 +15,9 @@
   height: var(--app-hello-glow-height);
   opacity: var(--app-hello-glow-opacity);
   translate: -50% -50%;
+  animation:
+    glow-in var(--app-hello-glow-in) var(--ease-in-out) both,
+    breathe var(--app-chapter-glow-loop) var(--ease-in-out) var(--app-hello-glow-in) infinite;
 }
 
 .top {
@@ -52,7 +55,6 @@
 .outro {
   display: grid;
   gap: var(--app-hello-text-gap);
-  opacity: 0;
 }
 
 .outro p {
@@ -67,4 +69,22 @@
 
 .text {
   font-size: var(--app-hello-text-size);
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    scale: var(--app-chapter-glow-scale);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
 }

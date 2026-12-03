@@ -6,6 +6,15 @@ import { duration, ease } from "@/lib/motion";
 import styles from "./HelloScreen.module.css";
 
 const nameDelay = 2.7;
+const helloOut = 4;
+const titleDelay = 4.7;
+const textDelay = 5.4;
+const rise = { opacity: 0, y: 16 };
+const risen = { opacity: 1, y: 0 };
+
+function riseAfter(delay) {
+  return { delay: delay, duration: duration.slow, ease: ease.out };
+}
 
 export default function HelloScreen({ name }) {
   return (
@@ -13,23 +22,32 @@ export default function HelloScreen({ name }) {
       <div className={`radial-purple ${styles.glow} ${styles.top}`} />
       <div className={`radial-purple ${styles.glow} ${styles.bottom}`} />
 
-      <h1 className={styles.hello} aria-label={name ? `Hej ${name}` : "Hej"}>
+      <motion.h1
+        className={styles.hello}
+        aria-label={name ? `Hej ${name}` : "Hej"}
+        animate={{ opacity: 0 }}
+        transition={{ delay: helloOut, duration: duration.slow, ease: ease.inOut }}
+      >
         <HelloWord className={styles.word} />
         {name && (
           <motion.span
             className={`${styles.name} text-gradient-silver`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: nameDelay, duration: duration.slow, ease: ease.out }}
+            initial={rise}
+            animate={risen}
+            transition={riseAfter(nameDelay)}
           >
             {name}
           </motion.span>
         )}
-      </h1>
+      </motion.h1>
 
       <div className={styles.outro}>
-        <p className={styles.title}>Endnu et år er gået</p>
-        <p className={styles.text}>Lad os tage et kig tilbage i tiden</p>
+        <motion.p className={styles.title} initial={rise} animate={risen} transition={riseAfter(titleDelay)}>
+          Endnu et år er gået
+        </motion.p>
+        <motion.p className={styles.text} initial={rise} animate={risen} transition={riseAfter(textDelay)}>
+          Lad os tage et kig tilbage i tiden
+        </motion.p>
       </div>
     </main>
   );

@@ -170,6 +170,7 @@
   --app-hello-glow-width: calc(232.56 * var(--app-insights-unit));
   --app-hello-glow-height: calc(93.02 * var(--app-insights-unit));
   --app-hello-glow-opacity: 0.4;
+  --app-hello-glow-in: 3s;
 
   --app-screentime-text-size: calc(11.16 * var(--app-insights-unit));
   --app-screentime-number-size: calc(19.53 * var(--app-insights-unit));
