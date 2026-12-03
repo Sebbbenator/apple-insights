@@ -100,3 +100,23 @@
   left: 50%;
   translate: -50% -50%;
 }
+
+.face {
+  position: absolute;
+  right: var(--app-photos-face-right);
+  bottom: var(--app-photos-face-bottom);
+  z-index: 2;
+  width: var(--app-photos-face-size);
+  height: var(--app-photos-face-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.faceIcon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

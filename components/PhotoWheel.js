@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Avatar from "@/components/Avatar";
 import Blitz from "@/components/Blitz";
 import MemojiFace from "@/components/MemojiFace";
@@ -24,6 +24,8 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
   const [turn, setTurn] = useState(startIndex * -step);
   const selected = months[selectedIndex];
   const memoji = image || (name ? null : demoMemoji);
+  const calm = useReducedMotion();
+  const [tracking, setTracking] = useState(false);
 
   function select(index) {
     if (index !== selectedIndex) {
@@ -94,11 +96,29 @@ export default function PhotoWheel({ months, startMonth, name, image }) {
 
       <div className={styles.avatar}>
         {riveFiles[memoji] ? (
-          <MemojiFace src={riveFiles[memoji]} />
+          <MemojiFace src={riveFiles[memoji]} tracking={tracking} />
         ) : (
           <Avatar name={name} image={image} size="xl" />
         )}
       </div>
+
+      {riveFiles[memoji] && !calm && (
+        <button
+          type="button"
+          className={styles.face}
+          aria-label="Lad din memoji følge dit ansigt"
+          aria-pressed={tracking}
+          onClick={() => setTracking(!tracking)}
+        >
+          <Image
+            src={tracking ? "/icons/scan-face-active.svg" : "/icons/scan-face.svg"}
+            alt=""
+            width={60}
+            height={60}
+            className={styles.faceIcon}
+          />
+        </button>
+      )}
     </main>
   );
 }

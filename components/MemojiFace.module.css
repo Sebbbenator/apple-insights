@@ -24,20 +24,6 @@
   pointer-events: none;
 }
 
-.button {
-  position: absolute;
-  top: calc(100% + var(--gap-md));
-  left: 50%;
-  translate: -50% 0;
-  padding: var(--gap-md) var(--padding-xs);
-  border: 0;
-  border-radius: var(--border-radius-full);
-  background: var(--surface);
-  color: var(--foreground);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
 .error {
   position: absolute;
   top: calc(100% + var(--padding-lg) + var(--padding-sm));

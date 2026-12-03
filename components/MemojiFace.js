@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRive } from "@rive-app/react-webgl2";
 import { useReducedMotion } from "motion/react";
 import { useFaceTracking } from "@/lib/useFaceTracking";
 import styles from "./MemojiFace.module.css";
 
-export default function MemojiFace({ src }) {
+export default function MemojiFace({ src, tracking }) {
   const calm = useReducedMotion();
-  const [tracking, setTracking] = useState(false);
   const active = tracking && !calm;
   const { videoRef, values, error } = useFaceTracking(active);
 
@@ -44,12 +43,6 @@ export default function MemojiFace({ src }) {
       </div>
 
       <video ref={videoRef} className={styles.video} playsInline muted aria-hidden="true" />
-
-      {!calm && (
-        <button type="button" className={`${styles.button} text-sm semibold`} onClick={() => setTracking(!tracking)}>
-          {tracking ? "Stop" : "Følg mit ansigt"}
-        </button>
-      )}
 
       {active && error && (
         <p className={`${styles.error} text-xs regular`} role="alert">

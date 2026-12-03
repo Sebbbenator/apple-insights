@@ -295,6 +295,9 @@
   --app-photos-thumb-radius: calc(2.79 * var(--app-insights-unit));
   --app-photos-thumb-shadow: 0 calc(0.93 * var(--app-insights-unit)) calc(0.93 * var(--app-insights-unit)) rgb(0 0 0 / 0.5);
   --app-photos-avatar-size: calc(46.51 * var(--app-insights-unit));
+  --app-photos-face-size: calc(13.95 * var(--app-insights-unit));
+  --app-photos-face-right: calc(4.19 * var(--app-insights-unit));
+  --app-photos-face-bottom: 1.93%;
   --app-photos-lens-width: calc(87.21 * var(--app-insights-unit));
   --app-photos-lens-gap: calc(3.02 * var(--app-insights-unit));
   --app-photos-lens-heading-size: calc(7.44 * var(--app-insights-unit));
