@@ -216,6 +216,7 @@
   --app-habits-choice-background: rgb(13 13 13 / 0.6);
   --app-habits-choice-shadow: 0 calc(0.93 * var(--app-insights-unit)) calc(0.93 * var(--app-insights-unit)) rgb(0 0 0 / 0.25);
   --app-habits-choice-color: var(--color-neutral-grey-600);
+  --app-habits-choice-dimmed: 0.4;
   --app-habits-choice-size: calc(4.65 * var(--app-insights-unit));
   --app-habits-hint-color: #a2a0a0;
 

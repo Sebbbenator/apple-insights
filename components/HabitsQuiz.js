@@ -55,7 +55,7 @@ export default function HabitsQuiz({ periods }) {
             <button
               key={period.id}
               type="button"
-              className={`${styles.choice} regular`}
+              className={`${styles.choice} ${chosen && chosen !== period.id ? styles.dimmed : ""} regular`}
               aria-pressed={chosen === period.id}
               disabled={chosen !== null}
               onClick={() => choose(period.id)}

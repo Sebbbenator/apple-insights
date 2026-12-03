@@ -60,10 +60,21 @@
   color: var(--app-habits-choice-color);
   font-size: var(--app-habits-choice-size);
   cursor: pointer;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .choice:disabled {
   cursor: default;
+}
+
+.dimmed {
+  opacity: var(--app-habits-choice-dimmed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice {
+    transition: none;
+  }
 }
 
 @keyframes breathe {
