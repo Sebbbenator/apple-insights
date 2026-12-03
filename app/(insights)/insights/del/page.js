@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ShareButton from "@/components/ShareButton";
 import { HealthCard, PhotosCard, ScreenTimeCard, YearCard } from "@/components/ShareCard";
 import ShareStack from "@/components/ShareStack";
 import StatusScreen from "@/components/StatusScreen";
@@ -71,6 +70,12 @@ export default async function SharePage() {
     { label: `I ${photos.topPlace.place}`, value: formatNumber(photos.topPlace.photos) },
   ];
   const summary = yearStats.map((stat) => `${stat.value} ${stat.label.toLowerCase()}`).join(", ");
+  const texts = [
+    `${title}. Mit 2026: ${summary}.`,
+    `Mit 2026 på skærmen: ${hours} timer. ${habits.peakPeriod.definite} er min prime time, og ${apps[0].name} er min favorit-app.`,
+    `${title}. ${formatNumber(photos.total)} billeder i 2026, flest i ${photos.topMonth.name} og i ${photos.topPlace.place}.`,
+    `Mit 2026 i Sundhed: ${steps} skridt og en gennemsnitspuls på ${health.heartRate.average} BPM.`,
+  ];
 
   const cards = [
     <YearCard key="year" title={title} stats={yearStats} image={profile?.image ?? demoMemoji} />,
@@ -91,11 +96,7 @@ export default async function SharePage() {
       <Image src="/share/glow.svg" alt="" width={889} height={889} className={styles.glow} />
       <h1 className="sr-only">Del dit 2026</h1>
 
-      <ShareStack cards={cards} labels={["Dit år", "Skærmtid", "Fotos", "Sundhed"]} />
-
-      <div className={styles.share}>
-        <ShareButton text={`${title}. Mit 2026: ${summary}.`} />
-      </div>
+      <ShareStack cards={cards} labels={["Dit år", "Skærmtid", "Fotos", "Sundhed"]} texts={texts} />
     </main>
   );
 }

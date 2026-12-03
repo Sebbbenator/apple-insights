@@ -62,3 +62,10 @@
 .active {
   opacity: 1;
 }
+
+.share {
+  position: absolute;
+  top: var(--app-share-button-top);
+  left: 50%;
+  translate: -50% 0;
+}

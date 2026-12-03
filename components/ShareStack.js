@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import ShareButton from "@/components/ShareButton";
 import { haptic } from "@/lib/haptics";
 import styles from "./ShareStack.module.css";
 
-export default function ShareStack({ cards, labels }) {
+export default function ShareStack({ cards, labels, texts }) {
   const [front, setFront] = useState(0);
 
   function show(index) {
@@ -41,6 +42,10 @@ export default function ShareStack({ cards, labels }) {
             onClick={() => show(index)}
           />
         ))}
+      </div>
+
+      <div className={styles.share}>
+        <ShareButton text={texts[front]} />
       </div>
     </>
   );
