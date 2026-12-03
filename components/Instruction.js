@@ -10,7 +10,7 @@ import styles from "./Instruction.module.css";
 const minSwipe = 50;
 const hapticSwipe = 20;
 const chapters = [...new Set(flow.map((page) => page.chapter))];
-const end = { href: "/", chapter: "end" };
+const end = { href: "/indstillinger", chapter: "end" };
 
 function firstPage(chapter) {
   return flow.find((page) => page.chapter === chapter);
@@ -141,7 +141,7 @@ export default function Instruction() {
 
   return (
     <Link href={next.href} className={`${styles.instruction} ${newChapter ? styles.swipe : ""}`}>
-      {finished ? "Tilbage til hjemmeskærmen" : newChapter ? "Swipe for næste App" : "Scroll for at fortsætte"}
+      {finished ? "Scroll for at afslutte" : newChapter ? "Swipe for næste App" : "Scroll for at fortsætte"}
       <span className={styles.arrow} aria-hidden="true">
         {newChapter ? "→" : "↓"}
       </span>

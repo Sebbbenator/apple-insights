@@ -1,0 +1,33 @@
+.screen {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.glow {
+  position: absolute;
+  top: var(--app-share-glow-top);
+  left: var(--app-share-glow-left);
+  z-index: -1;
+  width: var(--app-share-glow-size);
+  height: var(--app-share-glow-size);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.stack {
+  position: absolute;
+  top: var(--app-share-stack-top);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.share {
+  position: absolute;
+  top: var(--app-share-button-top);
+  left: 50%;
+  translate: -50% 0;
+}

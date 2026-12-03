@@ -234,7 +234,7 @@
   --app-apps-footer-gap: calc(2.79 * var(--app-insights-unit));
   --app-apps-persona-size: calc(11.16 * var(--app-insights-unit));
   --app-apps-detail-size: calc(7.44 * var(--app-insights-unit));
-  --app-apps-share-width: calc(27.91 * var(--app-insights-unit));
+  --app-apps-share-width: calc(23.26 * var(--app-insights-unit));
   --app-apps-share-height: calc(11.16 * var(--app-insights-unit));
   --app-apps-share-size: calc(5.58 * var(--app-insights-unit));
   --app-apps-delay: 300ms;
@@ -297,7 +297,6 @@
   --app-photos-avatar-size: calc(46.51 * var(--app-insights-unit));
   --app-photos-lens-width: calc(87.21 * var(--app-insights-unit));
   --app-photos-lens-gap: calc(3.02 * var(--app-insights-unit));
-  --app-photos-lens-share-gap: calc(4.65 * var(--app-insights-unit));
   --app-photos-lens-heading-size: calc(7.44 * var(--app-insights-unit));
   --app-photos-lens-grid-width: calc(81.4 * var(--app-insights-unit));
   --app-photos-lens-grid-height: calc(102.09 * var(--app-insights-unit));
@@ -340,6 +339,36 @@
   --app-pulse-glow-mid: 0.45;
   --app-pulse-glow-peak: 0.7;
   --app-pulse-glow-scale: 1.12;
+
+  --app-share-glow-size: calc(206.74 * var(--app-insights-unit));
+  --app-share-glow-top: 44.69%;
+  --app-share-glow-left: 52.44%;
+  --app-share-stack-top: 19.24%;
+  --app-share-button-top: 85.19%;
+  --app-share-card-width: calc(75.88 * var(--app-insights-unit));
+  --app-share-card-height: calc(113.82 * var(--app-insights-unit));
+  --app-share-card-border: calc(1.26 * var(--app-insights-unit));
+  --app-share-card-radius: calc(7.59 * var(--app-insights-unit));
+  --app-share-card-padding-y: calc(3.16 * var(--app-insights-unit));
+  --app-share-card-padding-x: calc(6.32 * var(--app-insights-unit));
+  --app-share-card-fill: linear-gradient(to bottom, var(--color-neutral-dark-grey) 30%, var(--color-neutral-black));
+  --app-share-card-stroke: conic-gradient(var(--app-siri-glow-colors));
+  --app-share-card-glow-size: calc(87.23 * var(--app-insights-unit));
+  --app-share-card-glow-first-x: calc(-37.6 * var(--app-insights-unit));
+  --app-share-card-glow-first-y: calc(-33.02 * var(--app-insights-unit));
+  --app-share-card-glow-second-x: calc(14.56 * var(--app-insights-unit));
+  --app-share-card-glow-second-y: calc(-7.41 * var(--app-insights-unit));
+  --app-share-year-width: calc(51.85 * var(--app-insights-unit));
+  --app-share-year-height: calc(66.17 * var(--app-insights-unit));
+  --app-share-memoji-size: calc(51.54 * var(--app-insights-unit));
+  --app-share-memoji-top: calc(7.27 * var(--app-insights-unit));
+  --app-share-info-gap: calc(3.79 * var(--app-insights-unit));
+  --app-share-value-size: calc(5.31 * var(--app-insights-unit));
+  --app-share-label-size: calc(3.04 * var(--app-insights-unit));
+  --app-share-title-size: calc(9.65 * var(--app-insights-unit));
+  --app-share-apple-width: calc(4.25 * var(--app-insights-unit));
+  --app-share-apple-height: calc(5.06 * var(--app-insights-unit));
+  --app-share-url-size: calc(2.53 * var(--app-insights-unit));
 
   --app-siri-glow-colors:
     #b3a0f5 0%, #e18ba8 11.5%, #ffae65 20.5%, #efa2b6 31%, #d998d5 40%,
