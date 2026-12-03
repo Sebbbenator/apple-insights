@@ -18,7 +18,7 @@ export default async function HabitsPage() {
     );
   }
 
-  const periods = dayPeriods.map((period) => ({ id: period.id, name: period.name }));
+  const periods = dayPeriods.map((period) => ({ id: period.id, name: period.name, from: period.from }));
 
   return <HabitsQuiz periods={periods} />;
 }

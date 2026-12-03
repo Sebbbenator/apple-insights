@@ -4,6 +4,22 @@
   height: var(--app-habits-clock-height);
 }
 
+.nat {
+  --period-color: var(--app-habits-color-nat);
+}
+
+.morgen {
+  --period-color: var(--app-habits-color-morgen);
+}
+
+.middag {
+  --period-color: var(--app-habits-color-middag);
+}
+
+.aften {
+  --period-color: var(--app-habits-color-aften);
+}
+
 .bar {
   position: absolute;
   bottom: 50%;
@@ -15,15 +31,73 @@
   background: var(--foreground);
   transform-origin: bottom center;
   transform: rotate(calc(var(--hour) * 15deg)) translateY(calc(-1 * var(--app-habits-bar-inner)));
+  transition:
+    height var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.small,
+.medium,
+.large {
+  background: var(--period-color);
+}
+
+.small {
+  height: var(--app-habits-bar-small);
+}
+
+.medium {
+  height: var(--app-habits-bar-medium);
+}
+
+.large {
+  height: var(--app-habits-bar-large);
 }
 
 .ring {
   position: absolute;
   top: 50%;
   left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: var(--app-habits-ring-size);
   aspect-ratio: 1;
   border: var(--app-habits-ring-border) solid var(--foreground);
   border-radius: var(--border-radius-full);
   translate: -50% -50%;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  line-height: normal;
+  animation: appear var(--duration-base) var(--ease-out);
+}
+
+.name {
+  color: var(--foreground);
+  font-size: var(--app-habits-name-size);
+}
+
+.time {
+  font-size: var(--app-habits-time-size);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+
+  .label {
+    animation: none;
+  }
 }

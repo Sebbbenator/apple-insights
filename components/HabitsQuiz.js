@@ -13,6 +13,7 @@ const waitTime = 750;
 
 export default function HabitsQuiz({ periods }) {
   const [chosen, setChosen] = useState(null);
+  const [preview, setPreview] = useState(null);
   const router = useRouter();
   const calm = useReducedMotion();
   const delay = calm ? 0 : choicesDelay;
@@ -38,7 +39,7 @@ export default function HabitsQuiz({ periods }) {
       <div className={styles.content}>
         <LetterTitle text="Hvor godt kender du dine skærmvaner" className={styles.title} />
 
-        <HabitsClock />
+        <HabitsClock period={periods.find((period) => period.id === (chosen ?? preview))} />
 
         <motion.div
           className={styles.choices}
@@ -58,6 +59,10 @@ export default function HabitsQuiz({ periods }) {
               aria-pressed={chosen === period.id}
               disabled={chosen !== null}
               onClick={() => choose(period.id)}
+              onMouseEnter={() => setPreview(period.id)}
+              onMouseLeave={() => setPreview(null)}
+              onFocus={() => setPreview(period.id)}
+              onBlur={() => setPreview(null)}
             >
               {period.name}
             </button>

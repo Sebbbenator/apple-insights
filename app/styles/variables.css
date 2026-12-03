@@ -199,6 +199,15 @@
   --app-habits-bar-inner: calc(22.09 * var(--app-insights-unit));
   --app-habits-ring-size: calc(37.21 * var(--app-insights-unit));
   --app-habits-ring-border: calc(0.93 * var(--app-insights-unit));
+  --app-habits-bar-small: calc(9.3 * var(--app-insights-unit));
+  --app-habits-bar-medium: calc(13.95 * var(--app-insights-unit));
+  --app-habits-bar-large: calc(18.6 * var(--app-insights-unit));
+  --app-habits-name-size: calc(4.65 * var(--app-insights-unit));
+  --app-habits-time-size: calc(7.44 * var(--app-insights-unit));
+  --app-habits-color-nat: var(--color-indigo);
+  --app-habits-color-morgen: var(--color-orange);
+  --app-habits-color-middag: var(--color-teal);
+  --app-habits-color-aften: var(--color-pink);
   --app-habits-choice-gap: calc(3.72 * var(--app-insights-unit));
   --app-habits-choice-height: calc(11.63 * var(--app-insights-unit));
   --app-habits-choice-radius: calc(3.72 * var(--app-insights-unit));
