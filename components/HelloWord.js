@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ease } from "@/lib/motion";
 
 const strokes = [
@@ -10,6 +10,8 @@ const strokes = [
 ];
 
 export default function HelloWord({ className }) {
+  const calm = useReducedMotion();
+
   return (
     <svg className={className} viewBox="0 0 288 207" fill="none" aria-hidden="true">
       <defs>
@@ -35,7 +37,7 @@ export default function HelloWord({ className }) {
           <motion.path
             key={stroke.d}
             d={stroke.d}
-            initial={{ pathLength: 0, opacity: 0 }}
+            initial={calm ? false : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{
               pathLength: { delay: stroke.delay, duration: stroke.duration, ease: stroke.ease },

@@ -42,7 +42,7 @@ export default function IntroWelcome() {
     if (!leaving) {
       return;
     }
-    const timer = setTimeout(() => router.push("/insights/introduction"), exitTime);
+    const timer = setTimeout(() => router.push("/insights/hej"), exitTime);
     return () => clearTimeout(timer);
   }, [leaving, router]);
 
