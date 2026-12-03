@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import Blitz from "@/components/Blitz";
-import ShareButton from "@/components/ShareButton";
 import SiriGlow from "@/components/SiriGlow";
 import { textRise } from "@/lib/motion";
 import styles from "./PhotoLens.module.css";
@@ -52,8 +51,6 @@ export default function PhotoLens({ lens, selfies, photos }) {
           <h2 className={`${styles.title} semibold text-gradient-silver`}>{lens.title}</h2>
           <p className={`${styles.description} regular`}>{lens.description}</p>
         </motion.div>
-
-        <ShareButton text={`${lens.title}: mit 2026 gennem linsen, med ${selfies.toLocaleString("da-DK")} selfies.`} />
       </div>
     </main>
   );

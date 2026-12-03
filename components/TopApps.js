@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ShareButton from "@/components/ShareButton";
 import styles from "./TopApps.module.css";
 
 export default function TopApps({ title, persona, detail, rows, glow }) {
@@ -30,7 +29,6 @@ export default function TopApps({ title, persona, detail, rows, glow }) {
       <div className={styles.footer}>
         <p className={`${styles.persona} semibold text-gradient-silver`}>{persona}</p>
         <p className={`${styles.detail} semibold`}>{detail}</p>
-        <ShareButton text={`${title}. Jeg er ${persona.toLowerCase()} i Apple Insights 2026.`} />
       </div>
     </main>
   );
