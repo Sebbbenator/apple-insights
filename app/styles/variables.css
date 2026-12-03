@@ -369,6 +369,35 @@
   --app-share-apple-width: calc(4.25 * var(--app-insights-unit));
   --app-share-apple-height: calc(5.06 * var(--app-insights-unit));
   --app-share-url-size: calc(2.53 * var(--app-insights-unit));
+  --app-share-stack-rotate: 5deg;
+  --app-share-stack-offset-1: calc(17.49 * var(--app-insights-unit));
+  --app-share-stack-offset-2: calc(39.77 * var(--app-insights-unit));
+  --app-share-stack-offset-3: calc(62.05 * var(--app-insights-unit));
+  --app-share-heading-size: calc(7.59 * var(--app-insights-unit));
+  --app-share-big-size: calc(9.53 * var(--app-insights-unit));
+  --app-share-big-label-size: calc(5.44 * var(--app-insights-unit));
+  --app-share-clock-height: calc(56.75 * var(--app-insights-unit));
+  --app-share-bar-width: calc(1.84 * var(--app-insights-unit));
+  --app-share-bar-min: calc(2.31 * var(--app-insights-unit));
+  --app-share-bar-max: calc(18.47 * var(--app-insights-unit));
+  --app-share-bar-inner: calc(14.99 * var(--app-insights-unit));
+  --app-share-circle-size: calc(26.5 * var(--app-insights-unit));
+  --app-share-circle-border: calc(0.47 * var(--app-insights-unit));
+  --app-share-period-size: calc(3.16 * var(--app-insights-unit));
+  --app-share-hour-size: calc(5.06 * var(--app-insights-unit));
+  --app-share-apps-width: calc(25.93 * var(--app-insights-unit));
+  --app-share-apps-gap: calc(1.26 * var(--app-insights-unit));
+  --app-share-app-size: calc(3.79 * var(--app-insights-unit));
+  --app-share-app-icon-size: calc(4.27 * var(--app-insights-unit));
+  --app-share-photos-height: calc(91.69 * var(--app-insights-unit));
+  --app-share-photos-gap: calc(3.16 * var(--app-insights-unit));
+  --app-share-grid-width: calc(55.33 * var(--app-insights-unit));
+  --app-share-grid-height: calc(39.36 * var(--app-insights-unit));
+  --app-share-grid-radius: calc(4.43 * var(--app-insights-unit));
+  --app-share-photo-title-size: calc(6.32 * var(--app-insights-unit));
+  --app-share-heart-area: calc(46.95 * var(--app-insights-unit));
+  --app-share-heart-width: calc(48.04 * var(--app-insights-unit));
+  --app-share-heart-height: calc(43.4 * var(--app-insights-unit));
 
   --app-siri-glow-colors:
     #b3a0f5 0%, #e18ba8 11.5%, #ffae65 20.5%, #efa2b6 31%, #d998d5 40%,

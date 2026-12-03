@@ -22,7 +22,36 @@
   position: absolute;
   top: var(--app-share-stack-top);
   left: 50%;
+  width: var(--app-share-card-width);
+  height: var(--app-share-card-height);
   translate: -50% 0;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+}
+
+.slot0 {
+  z-index: 4;
+}
+
+.slot1 {
+  z-index: 3;
+  translate: var(--app-share-stack-offset-1) 0;
+  rotate: var(--app-share-stack-rotate);
+}
+
+.slot2 {
+  z-index: 2;
+  translate: var(--app-share-stack-offset-2) 0;
+  rotate: var(--app-share-stack-rotate);
+}
+
+.slot3 {
+  z-index: 1;
+  translate: var(--app-share-stack-offset-3) 0;
+  rotate: var(--app-share-stack-rotate);
 }
 
 .share {

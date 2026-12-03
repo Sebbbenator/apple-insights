@@ -68,6 +68,7 @@
 .stats {
   display: flex;
   justify-content: space-between;
+  width: 100%;
   list-style: none;
 }
 
@@ -90,6 +91,169 @@
   margin: 0;
   font-size: var(--app-share-title-size);
   text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--app-share-heading-size);
+  text-align: center;
+}
+
+.screenTime {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.clock {
+  position: relative;
+  height: var(--app-share-clock-height);
+}
+
+.bar {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: var(--app-share-bar-width);
+  height: max(var(--app-share-bar-min), calc(var(--size) * var(--app-share-bar-max)));
+  margin-left: calc(var(--app-share-bar-width) / -2);
+  border-radius: var(--border-radius-full);
+  background: var(--foreground);
+  transform-origin: bottom center;
+  transform: rotate(calc(var(--hour) * 15deg)) translateY(calc(-1 * var(--app-share-bar-inner)));
+}
+
+.peak {
+  background: var(--color-insights-blue);
+}
+
+.circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--app-share-circle-size);
+  aspect-ratio: 1;
+  border: var(--app-share-circle-border) solid var(--foreground);
+  border-radius: var(--border-radius-full);
+  translate: -50% -50%;
+}
+
+.period {
+  font-size: var(--app-share-period-size);
+}
+
+.hour {
+  font-size: var(--app-share-hour-size);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.big {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bigValue {
+  font-size: var(--app-share-big-size);
+}
+
+.bigLabel {
+  color: var(--color-neutral-grey-900);
+  font-size: var(--app-share-big-label-size);
+}
+
+.apps {
+  display: flex;
+  flex-direction: column;
+  width: var(--app-share-apps-width);
+}
+
+.appsLabel {
+  color: var(--color-neutral-grey-700);
+  font-size: var(--app-share-url-size);
+}
+
+.appList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-share-apps-gap);
+  list-style: none;
+}
+
+.appList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--app-share-app-size);
+  white-space: nowrap;
+}
+
+.appIcon {
+  width: var(--app-share-app-icon-size);
+  height: var(--app-share-app-icon-size);
+}
+
+.photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--app-share-photos-height);
+}
+
+.photoGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-share-photos-gap);
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  width: var(--app-share-grid-width);
+  height: var(--app-share-grid-height);
+  overflow: hidden;
+  border: var(--app-share-card-border) solid transparent;
+  border-radius: var(--app-share-grid-radius);
+  background: var(--app-share-card-stroke) border-box;
+  list-style: none;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoTitle {
+  font-size: var(--app-share-photo-title-size);
+  text-align: center;
+}
+
+.heart {
+  display: grid;
+  place-items: center;
+  height: var(--app-share-heart-area);
+}
+
+.heartImage {
+  width: var(--app-share-heart-width);
+  height: var(--app-share-heart-height);
 }
 
 .footer {
