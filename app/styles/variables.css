@@ -161,6 +161,16 @@
   --app-introduction-wave-blur: 1.5rem;
   --app-introduction-wave-time: 1200ms;
 
+  --app-hello-width: calc(66.98 * var(--app-insights-unit));
+  --app-hello-name-size: calc(14.88 * var(--app-insights-unit));
+  --app-hello-name-overlap: calc(-2 * var(--app-insights-unit));
+  --app-hello-title-size: calc(7.44 * var(--app-insights-unit));
+  --app-hello-text-size: calc(4.65 * var(--app-insights-unit));
+  --app-hello-text-gap: calc(1.86 * var(--app-insights-unit));
+  --app-hello-glow-width: calc(232.56 * var(--app-insights-unit));
+  --app-hello-glow-height: calc(93.02 * var(--app-insights-unit));
+  --app-hello-glow-opacity: 0.4;
+
   --app-screentime-text-size: calc(11.16 * var(--app-insights-unit));
   --app-screentime-number-size: calc(19.53 * var(--app-insights-unit));
   --app-screentime-text-gap: calc(3.26 * var(--app-insights-unit));
