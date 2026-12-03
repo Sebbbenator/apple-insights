@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ShareButton from "@/components/ShareButton";
 import { HealthCard, PhotosCard, ScreenTimeCard, YearCard } from "@/components/ShareCard";
+import ShareStack from "@/components/ShareStack";
 import StatusScreen from "@/components/StatusScreen";
 import { getCurrentProfile } from "@/lib/auth";
 import { getInsights } from "@/lib/insights";
@@ -90,13 +91,7 @@ export default async function SharePage() {
       <Image src="/share/glow.svg" alt="" width={889} height={889} className={styles.glow} />
       <h1 className="sr-only">Del dit 2026</h1>
 
-      <div className={styles.stack}>
-        {cards.map((card, index) => (
-          <div key={card.key} className={`${styles.slot} ${styles[`slot${index}`]}`} aria-hidden={index > 0}>
-            {card}
-          </div>
-        ))}
-      </div>
+      <ShareStack cards={cards} labels={["Dit år", "Skærmtid", "Fotos", "Sundhed"]} />
 
       <div className={styles.share}>
         <ShareButton text={`${title}. Mit 2026: ${summary}.`} />

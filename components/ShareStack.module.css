@@ -1,0 +1,64 @@
+.stack {
+  position: absolute;
+  top: var(--app-share-stack-top);
+  left: 50%;
+  width: var(--app-share-card-width);
+  height: var(--app-share-card-height);
+  translate: -50% 0;
+  cursor: pointer;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    rotate var(--duration-base) var(--ease-out);
+}
+
+.slot0 {
+  z-index: 4;
+}
+
+.slot1 {
+  z-index: 3;
+  translate: var(--app-share-stack-offset-1) 0;
+  rotate: var(--app-share-stack-rotate);
+}
+
+.slot2 {
+  z-index: 2;
+  translate: var(--app-share-stack-offset-2) 0;
+  rotate: var(--app-share-stack-rotate);
+}
+
+.slot3 {
+  z-index: 1;
+  translate: var(--app-share-stack-offset-3) 0;
+  rotate: var(--app-share-stack-rotate);
+}
+
+.dots {
+  position: absolute;
+  top: var(--app-share-dots-top);
+  left: 50%;
+  display: flex;
+  gap: var(--app-share-dot-gap);
+  translate: -50% 0;
+}
+
+.dot {
+  width: var(--app-share-dot-size);
+  height: var(--app-share-dot-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-full);
+  background: var(--color-neutral-white);
+  opacity: var(--app-share-dot-inactive);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.active {
+  opacity: 1;
+}

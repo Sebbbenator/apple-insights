@@ -370,6 +370,10 @@
   --app-share-apple-height: calc(5.06 * var(--app-insights-unit));
   --app-share-url-size: calc(2.53 * var(--app-insights-unit));
   --app-share-stack-rotate: 5deg;
+  --app-share-dots-top: 74.25%;
+  --app-share-dot-size: calc(2.79 * var(--app-insights-unit));
+  --app-share-dot-gap: calc(1.86 * var(--app-insights-unit));
+  --app-share-dot-inactive: 0.4;
   --app-share-stack-offset-1: calc(17.49 * var(--app-insights-unit));
   --app-share-stack-offset-2: calc(39.77 * var(--app-insights-unit));
   --app-share-stack-offset-3: calc(62.05 * var(--app-insights-unit));
