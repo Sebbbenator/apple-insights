@@ -33,6 +33,12 @@
   height: 100%;
 }
 
+.icon img {
+  inset: 18.3%;
+  width: 63.4%;
+  height: 63.4%;
+}
+
 .text {
   position: relative;
   margin: 0;
