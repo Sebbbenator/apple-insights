@@ -1,0 +1,29 @@
+.clock {
+  position: relative;
+  width: var(--app-habits-clock-width);
+  height: var(--app-habits-clock-height);
+}
+
+.bar {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: var(--app-habits-bar-width);
+  height: var(--app-habits-bar-height);
+  margin-left: calc(var(--app-habits-bar-width) / -2);
+  border-radius: var(--border-radius-full);
+  background: var(--foreground);
+  transform-origin: bottom center;
+  transform: rotate(calc(var(--hour) * 15deg)) translateY(calc(-1 * var(--app-habits-bar-inner)));
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--app-habits-ring-size);
+  aspect-ratio: 1;
+  border: var(--app-habits-ring-border) solid var(--foreground);
+  border-radius: var(--border-radius-full);
+  translate: -50% -50%;
+}

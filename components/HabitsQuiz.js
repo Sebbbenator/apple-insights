@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import LetterTitle from "@/components/LetterTitle";
+import HabitsClock from "@/components/HabitsClock";
 import { haptic } from "@/lib/haptics";
 import styles from "./HabitsQuiz.module.css";
 
@@ -35,7 +36,9 @@ export default function HabitsQuiz({ periods }) {
       <div className={`radial-indigo ${styles.glow} ${styles.bottom}`} />
 
       <div className={styles.content}>
-        <LetterTitle text="Hvor godt kender du dine skærmvaner?" className={styles.title} />
+        <LetterTitle text="Hvor godt kender du dine skærmvaner" className={styles.title} />
+
+        <HabitsClock />
 
         <motion.div
           className={styles.choices}
@@ -51,19 +54,15 @@ export default function HabitsQuiz({ periods }) {
             <button
               key={period.id}
               type="button"
-              className={`${styles.choice} ${chosen === period.id ? styles.chosen : ""}`}
+              className={`${styles.choice} regular`}
               aria-pressed={chosen === period.id}
               disabled={chosen !== null}
               onClick={() => choose(period.id)}
             >
-              <span className="semibold text-gradient-silver">{period.name}</span>
+              {period.name}
             </button>
           ))}
         </motion.div>
-
-        <p className={`${styles.hint} regular`}>
-          Hvornår på døgnet var du mest aktiv?
-        </p>
       </div>
     </main>
   );

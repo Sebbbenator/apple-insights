@@ -24,7 +24,7 @@
 
 .content {
   position: absolute;
-  top: calc(50% + var(--app-habits-content-offset));
+  top: 50%;
   left: 50%;
   display: flex;
   flex-direction: column;
@@ -35,51 +35,35 @@
 }
 
 .title {
+  width: var(--app-habits-title-width);
   margin: 0;
   color: var(--foreground);
   font-size: var(--app-habits-title-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: normal;
   text-align: center;
 }
 
 .choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: var(--app-habits-choice-gap);
   width: 100%;
 }
 
 .choice {
-  padding: var(--app-habits-choice-padding);
+  height: var(--app-habits-choice-height);
   border: var(--app-habits-choice-border) solid var(--app-habits-choice-border-color);
   border-radius: var(--app-habits-choice-radius);
-  background: linear-gradient(var(--app-habits-choice-fill), var(--app-habits-choice-fill)) left / 0% 100% no-repeat;
+  background: var(--app-habits-choice-background);
+  box-shadow: var(--app-habits-choice-shadow);
+  color: var(--app-habits-choice-color);
   font-size: var(--app-habits-choice-size);
-  white-space: nowrap;
   cursor: pointer;
-  transition: background-size var(--duration-slow) var(--ease-out);
 }
 
 .choice:disabled {
   cursor: default;
-}
-
-.chosen {
-  background-size: 100% 100%;
-}
-
-.chosen span {
-  background-image: none;
-  color: var(--foreground);
-}
-
-.hint {
-  width: var(--app-habits-hint-width);
-  color: var(--app-habits-hint-color);
-  font-size: var(--app-habits-hint-size);
-  line-height: 1.5;
-  text-align: center;
 }
 
 @keyframes breathe {
