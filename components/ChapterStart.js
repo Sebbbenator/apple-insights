@@ -4,21 +4,18 @@ import styles from "./ChapterStart.module.css";
 
 export const chapterStarts = {
   screenTime: {
-    eyebrow: "Første app",
     title: "Skærmtid",
     image: "/homescreen/icons/screentime.svg",
     description: "Swipe, scroll, repeat.",
     glow: "indigo",
   },
   photos: {
-    eyebrow: "Næste app",
     title: "Fotos",
     image: "/homescreen/icons/photos.svg",
     description: "Dit år i billeder",
     glow: "white",
   },
   health: {
-    eyebrow: "Sidste app",
     title: "Sundhed",
     image: "/homescreen/icons/health.svg",
     description: "Hvert skridt tæller",
@@ -43,12 +40,20 @@ export default function ChapterStart({
     <main aria-label={title} className={styles.screen}>
       <SwipeHaptics />
       {glowSpots[glow].map((spot) => (
-        <div key={spot} className={`radial-${glow} ${styles.glow} ${styles[spot]}`} />
+        <div
+          key={spot}
+          className={`radial-${glow} ${styles.glow} ${styles[spot]}`}
+        />
       ))}
       <div className={styles.content}>
-        <p className={styles.eyebrow}>{eyebrow}</p>
+        <Image
+          src={image}
+          alt=""
+          width={208}
+          height={208}
+          className={styles.icon}
+        />
         <h1 className={`${styles.title} text-gradient-silver`}>{title}</h1>
-        <Image src={image} alt="" width={208} height={208} className={styles.icon} />
         <p className={styles.description}>{description}</p>
       </div>
     </main>

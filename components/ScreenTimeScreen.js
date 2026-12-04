@@ -33,7 +33,7 @@ export default function ScreenTimeScreen({ hours }) {
         animate={textShown}
         transition={textRise}
       >
-        <span>I år brugte</span>
+        <span>I år brugte du</span>
         <span className={styles.number}>
           <SlotNumber value={hours} />
           <span className="text-gradient-silver">timer</span>
