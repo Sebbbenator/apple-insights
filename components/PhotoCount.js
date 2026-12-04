@@ -71,11 +71,6 @@ export default function PhotoCount({ total, percentile, photos }) {
           </span>
           <span className={styles.year}>fotos i 2026</span>
         </h1>
-        {percentile !== null && (
-          <p className={`${styles.percentile} regular`}>
-            mere end {percentile.toLocaleString("da-DK")}% af brugere
-          </p>
-        )}
       </motion.div>
     </main>
   );

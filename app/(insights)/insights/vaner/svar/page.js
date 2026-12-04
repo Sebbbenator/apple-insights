@@ -42,7 +42,7 @@ export default async function HabitsAnswerPage({ searchParams }) {
 
   return (
     <HabitsAnswer
-      title={`${correct ? "Rigtigt!" : "Tæt på!"} ${habits.peakPeriod.definite} er din prime time`}
+      title={`${correct ? "Rigtigt!" : "Tæt på!"} Du havde mest skærmtid om ${habits.peakPeriod.definite}`}
       correct={correct}
       peakHour={clock(habits.peakHour)}
       summary={`Mellem ${clock(from)} og ${String(to).padStart(2, "0")} er du mest aktiv`}

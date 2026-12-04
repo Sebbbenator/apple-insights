@@ -14,7 +14,7 @@ export const chapterStarts = {
     eyebrow: "Næste app",
     title: "Fotos",
     image: "/homescreen/icons/photos.svg",
-    description: "Året gennem din linse",
+    description: "Dit år i billeder",
     glow: "white",
   },
   health: {

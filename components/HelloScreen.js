@@ -69,7 +69,7 @@ export default function HelloScreen({ name }) {
           Endnu et år er gået
         </motion.p>
         <motion.p className={styles.text} initial={rise} animate={risen} transition={riseAfter(textDelay)}>
-          Lad os tage et kig tilbage i tiden
+          Lad os se tilbage sammen
         </motion.p>
       </motion.div>
     </main>
