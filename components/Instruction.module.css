@@ -25,6 +25,7 @@
 .swipe {
   flex-direction: row;
   gap: var(--app-instruction-gap);
+  padding-bottom: calc(var(--app-instruction-padding) + var(--app-instruction-arrow-size));
 }
 
 .swipe .arrow {

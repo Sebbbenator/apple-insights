@@ -1,7 +1,7 @@
 import TopApps from "@/components/TopApps";
 import StatusScreen from "@/components/StatusScreen";
 import { getInsights } from "@/lib/insights";
-import { appGlows, rankColors, screenApps } from "@/lib/screenApps";
+import { appColors, screenApps } from "@/lib/screenApps";
 
 export const metadata = {
   title: "Dine top 5 apps",
@@ -21,12 +21,12 @@ export default async function TopAppsPage() {
   }
 
   const favorite = screenApps[apps[0].app];
-  const rows = apps.map((row, index) => ({
+  const rows = apps.map((row) => ({
     name: row.app,
     icon: screenApps[row.app]?.icon ?? null,
     hours: `${Math.round(row.minutes / 60)} t`,
     fill: Math.round((row.minutes / apps[0].minutes) * 100),
-    color: rankColors[index],
+    color: appColors[row.app] ?? "indigo",
   }));
 
   return (
@@ -35,7 +35,7 @@ export default async function TopAppsPage() {
       persona={favorite?.persona ?? "Appeksperten"}
       detail={favorite?.detail ?? "Du ved, hvad du kan lide"}
       rows={rows}
-      glow={appGlows[apps[0].app] ?? "indigo"}
+      glow="indigo"
     />
   );
 }
