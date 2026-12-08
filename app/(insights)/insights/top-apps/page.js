@@ -31,7 +31,7 @@ export default async function TopAppsPage() {
 
   return (
     <TopApps
-      title={`${apps[0].app} er din favorit`}
+      title={`Dine top 5 apps i 2026`}
       persona={favorite?.persona ?? "Appeksperten"}
       detail={favorite?.detail ?? "Du ved, hvad du kan lide"}
       rows={rows}

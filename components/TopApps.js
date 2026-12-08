@@ -26,10 +26,10 @@ export default function TopApps({ title, persona, detail, rows, glow }) {
         ))}
       </ol>
 
-      <div className={styles.footer}>
+      {/* <div className={styles.footer}>
         <p className={`${styles.persona} semibold text-gradient-silver`}>{persona}</p>
         <p className={`${styles.detail} semibold`}>{detail}</p>
-      </div>
+      </div> */}
     </main>
   );
 }

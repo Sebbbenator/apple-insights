@@ -30,7 +30,7 @@
 
 .title {
   position: absolute;
-  top: 8%;
+  top: 15.5%;
   left: 50%;
   width: var(--app-apps-title-width);
   margin: 0;
@@ -45,7 +45,7 @@
 
 .list {
   position: absolute;
-  top: 46.5%;
+  top: 55.5%;
   left: 50%;
   display: flex;
   flex-direction: column;
