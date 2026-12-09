@@ -1,8 +1,8 @@
 import styles from "./CalendarWidget.module.css";
 
 const events = [
-  { title: "Æde 500 pandekager", time: "17.00–17.30" },
-  { title: "Tiktok Rizzparty", time: "19.00–20.00" },
+  { title: "Tage til eksamen", time: "12.00–15.00" },
+  { title: "Fejre juleferie", time: "17.00–00.00" },
 ];
 
 export default function CalendarWidget() {
